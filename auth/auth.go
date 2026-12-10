@@ -2,7 +2,7 @@ package auth
 
 import (
 	"crypto/tls"
-	"fmt"
+	log "log/slog"
 	"net/http"
 	"os"
 
@@ -16,7 +16,7 @@ import (
 func Authenticate() (*gophercloud.ProviderClient, error) {
 	opts, err := openstack.AuthOptionsFromEnv()
 	if err != nil {
-		fmt.Println(err)
+		log.Error(err.Error())
 		os.Exit(1)
 	}
 
