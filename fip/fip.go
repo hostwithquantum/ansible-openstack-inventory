@@ -1,7 +1,7 @@
 package fip
 
 import (
-	"fmt"
+	log "log/slog"
 	"os"
 	"strings"
 
@@ -25,7 +25,7 @@ func NewFIP(network string, provider *gophercloud.ProviderClient) *FIP {
 		Region: os.Getenv("OS_REGION_NAME"),
 	})
 	if err != nil {
-		fmt.Println(err)
+		log.Error(err.Error())
 		os.Exit(1)
 	}
 
@@ -37,13 +37,13 @@ func NewFIP(network string, provider *gophercloud.ProviderClient) *FIP {
 func (api FIP) GetIps() map[string]map[string]string {
 	allPages, err := floatingips.List(api.client).AllPages()
 	if err != nil {
-		fmt.Println(err)
+		log.Error(err.Error())
 		os.Exit(1)
 	}
 
 	allFloatingIPs, err := floatingips.ExtractFloatingIPs(allPages)
 	if err != nil {
-		fmt.Println(err)
+		log.Error(err.Error())
 		os.Exit(1)
 	}
 

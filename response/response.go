@@ -7,8 +7,8 @@ import (
 func BuildEmptyRepository(err error) string {
 	// print empty inventory
 	if err != nil {
-		// --debug prints something
-		log.Debug(err.Error())
+		// goes to stderr, stdout must stay valid JSON for Ansible
+		log.Error(err.Error())
 	}
 
 	return "{\"_meta\": {\"hostvars\": {}}}"

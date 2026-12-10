@@ -46,7 +46,7 @@ func main() {
 		Flags: []cli.Flag{
 			&cli.BoolFlag{
 				Name:    "debug",
-				Usage:   "Turn on debug output (stdout)",
+				Usage:   "Turn on debug output (stderr)",
 				Value:   false,
 				EnvVars: []string{"QUANTUM_INVENTORY_DEBUG"},
 			},
@@ -98,7 +98,7 @@ func main() {
 				opts.Level = log.LevelDebug
 			}
 
-			log.SetDefault(log.New(log.NewTextHandler(os.Stdout, &opts)))
+			log.SetDefault(log.New(log.NewTextHandler(os.Stderr, &opts)))
 
 			if c.Bool("list") && c.String("host") != "" {
 				return errors.New("can only use one of `--list` or `--host node`")
